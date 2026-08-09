@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Blacknode is a visual workspace for building, simulating, deploying, and operating intelligent robot workflows." />
+  <meta name="theme-color" content="#111416" />
+  <meta property="og:title" content="Blacknode Robotics — Build intelligent machines visually" />
+  <meta property="og:description" content="Connect hardware, perception, motion, AI, data, training, and simulation in one typed visual workspace." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="images/blacknode-newton-workspace.png" />
+  <title>Blacknode Robotics — Build intelligent machines visually</title>
+  <link id="brand-favicon" rel="icon" href="images/logo-dark.png" type="image/png" />
+  <link rel="stylesheet" href="styles.css" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-64K7DVX4N4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-64K7DVX4N4');
+  </script>
+  <script>
+    (() => {
+      const requested = new URLSearchParams(location.search).get('theme');
+      const saved = localStorage.getItem('blacknode-web-theme');
+      const preferred = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = ['light', 'dark'].includes(requested) ? requested : (saved || preferred);
+    })();
+  </script>
+</head>
+<body>
+  <div class="grid-backdrop" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Blacknode Robotics home">
+      <img class="brand-image theme-logo" src="images/logo-dark.png" alt="" />
+      <span>BLACKNODE</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      <a href="#platform">Platform</a>
+      <a href="#cloud">Cloud</a>
+      <a href="#workflow">How it works</a>
+      <a href="#open-source">Open source</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
+        <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path></svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"></path></svg>
+      </button>
+      <a class="header-link" href="https://github.com/temiroff/Blacknode" target="_blank" rel="noreferrer">GitHub</a>
+      <a class="button button-primary button-small" href="https://app.blacknoderobotics.com" target="_blank" rel="noreferrer">Open app <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero section-shell">
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span class="status-dot"></span> Hosted editor preview is live</div>
+        <h1>Build intelligent machines <span>visually.</span></h1>
+        <p class="hero-lead">Blacknode brings hardware, perception, motion, AI, data, training, and simulation into one typed visual workspace—ready to inspect, run, replay, and deploy.</p>
+        <div class="hero-actions">
+          <a class="button button-primary button-large" href="https://app.blacknoderobotics.com" target="_blank" rel="noreferrer">Try Blacknode in your browser <span aria-hidden="true">↗</span></a>
+          <a class="button button-secondary button-large" href="https://github.com/temiroff/Blacknode" target="_blank" rel="noreferrer">Explore the source</a>
+        </div>
+        <p class="preview-note">No install required for the preview. Create graphs, use templates, and run portable workflows on Blacknode Cloud.</p>
+      </div>
+
+      <a class="hero-product reveal reveal-delay" href="https://app.blacknoderobotics.com" target="_blank" rel="noreferrer" aria-label="Open the Blacknode hosted editor preview">
+        <div class="product-frame">
+          <div class="frame-bar">
+            <div class="frame-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="frame-address">app.blacknoderobotics.com</span>
+            <span class="frame-live"><i></i> LIVE</span>
+          </div>
+          <img src="images/blacknode-newton-workspace.png" alt="Blacknode Newton workspace showing robot simulation, perception passes, telemetry, and visual workflow controls" />
+          <div class="frame-action">Open interactive preview <span aria-hidden="true">↗</span></div>
+        </div>
+      </a>
+
+      <div class="hero-facts" aria-label="Blacknode platform capabilities">
+        <div><strong>Typed graphs</strong><span>Validated connections and portable workflow artifacts</span></div>
+        <div><strong>One workspace</strong><span>Build, simulate, deploy, operate, and replay</span></div>
+        <div><strong>Open core</strong><span>Apache 2.0 editor, runtime, packages, and APIs</span></div>
+        <div><strong>Cloud ready</strong><span>On-demand GPU execution measured in GPU-seconds</span></div>
+      </div>
+    </section>
+
+    <section id="platform" class="section-shell section-space platform-section">
+      <div class="section-intro reveal">
+        <div class="section-label">The Blacknode workspace</div>
+        <h2>See the whole system.<br /><span>Work at every layer.</span></h2>
+        <p>A Project keeps workflows, paired computers, attached robots, deployments, datasets, training runs, policies, and simulation results together.</p>
+      </div>
+
+      <div class="capability-grid">
+        <article class="capability-card capability-wide reveal">
+          <div class="card-index">01 / WORKFLOWS</div>
+          <div class="node-miniature" aria-hidden="true">
+            <div class="mini-node mini-a"><b>CAMERA</b><span>frame</span><i></i></div>
+            <div class="mini-wire wire-a"></div>
+            <div class="mini-node mini-b"><b>PERCEPTION</b><span>detections</span><i></i></div>
+            <div class="mini-wire wire-b"></div>
+            <div class="mini-node mini-c"><b>MOTION</b><span>target</span></div>
+          </div>
+          <h3>Compose the complete robot workflow</h3>
+          <p>Connect reusable nodes for devices, perception, CUDA, ROS 2, simulation, data, training, and control through typed ports.</p>
+        </article>
+
+        <article class="capability-card reveal reveal-delay-1">
+          <div class="card-index">02 / SIMULATION</div>
+          <div class="card-signal signal-sim" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <h3>Simulate and inspect</h3>
+          <p>Use Newton physics, synchronized 3D views, rendering passes, telemetry, and replay to understand each run.</p>
+        </article>
+
+        <article class="capability-card reveal reveal-delay-2">
+          <div class="card-index">03 / DEPLOYMENT</div>
+          <div class="device-status" aria-hidden="true"><i></i><span>SO-ARM101 · ONLINE</span><b>READY</b></div>
+          <h3>Pair, check, and deploy</h3>
+          <p>Prepare computers and robots from the editor, validate the exact workflow and capabilities, then send or run.</p>
+        </article>
+
+        <article class="capability-card reveal reveal-delay-1">
+          <div class="card-index">04 / SAFETY</div>
+          <div class="safety-lock" aria-hidden="true"><span>DISARMED</span><i></i></div>
+          <h3>Operate with explicit safeguards</h3>
+          <p>Physical motion stays behind calibration, joint limits, fresh feedback, explicit authorization, and safe shutdown.</p>
+        </article>
+
+        <article class="capability-card capability-wide reveal reveal-delay-2">
+          <div class="card-index">05 / AGENTS &amp; CODE</div>
+          <div class="code-sample" aria-hidden="true"><span>›</span> build and validate workflow<br /><b>✓ graph valid · ready to run</b></div>
+          <h3>One graph for developers, operators, and agents</h3>
+          <p>Inspect and control the same structured workflow through the visual editor, Python, CLI, HTTP, WebSocket, and MCP.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="cloud" class="cloud-section section-space">
+      <div class="section-shell cloud-layout">
+        <div class="cloud-copy reveal">
+          <div class="section-label">Blacknode Cloud</div>
+          <h2>GPU compute when your workflow needs it.</h2>
+          <p>Send a portable workflow to hosted GPU infrastructure from the same editor. Follow progress, inspect logs and metrics, then download the resulting artifacts.</p>
+          <div class="cloud-steps">
+            <div><b>01</b><span><strong>Choose Cloud</strong> as the execution target.</span></div>
+            <div><b>02</b><span><strong>Submit the workflow.</strong> Its runtime limit is reserved.</span></div>
+            <div><b>03</b><span><strong>Pay for measured GPU time.</strong> Results return to the editor.</span></div>
+          </div>
+          <a class="text-link" href="https://app.blacknoderobotics.com" target="_blank" rel="noreferrer">Open the Cloud workspace <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="credit-panel reveal reveal-delay">
+          <div class="credit-panel-top">
+            <div><span>BLACKNODE CLOUD</span><strong>Compute credits</strong></div>
+            <div class="cloud-online"><i></i> AVAILABLE</div>
+          </div>
+          <div class="credit-balance">
+            <span>CREDITS ARE MEASURED IN</span>
+            <strong>GPU-seconds</strong>
+            <p>One credit represents one second of measured GPU compute.</p>
+          </div>
+          <div class="credit-flow">
+            <div><span>JOB LIMIT</span><strong>Reserved first</strong></div>
+            <div class="flow-arrow" aria-hidden="true">→</div>
+            <div><span>ACTUAL RUN</span><strong>Measured</strong></div>
+            <div class="flow-arrow" aria-hidden="true">→</div>
+            <div><span>BALANCE</span><strong>Charged</strong></div>
+          </div>
+          <div class="verification-note"><i aria-hidden="true">✓</i><p><strong>Verify your email to unlock signup credits.</strong> Your credits remain saved while verification is pending.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="section-shell section-space workflow-section">
+      <div class="section-intro centered reveal">
+        <div class="section-label">One workflow format</div>
+        <h2>Build once. Choose where it runs.</h2>
+        <p>The graph stays understandable and portable as work moves from browser exploration to local development, paired hardware, and hosted GPU execution.</p>
+      </div>
+      <div class="run-path reveal">
+        <article><b>01</b><i class="path-icon">⌘</i><h3>Build</h3><p>Create and validate a typed graph in the visual editor.</p></article>
+        <span class="path-line" aria-hidden="true"></span>
+        <article><b>02</b><i class="path-icon">◇</i><h3>Choose a target</h3><p>Use local compute, a paired device, or Blacknode Cloud.</p></article>
+        <span class="path-line" aria-hidden="true"></span>
+        <article><b>03</b><i class="path-icon">▶</i><h3>Run and inspect</h3><p>Watch state, logs, metrics, artifacts, and replayable results.</p></article>
+      </div>
+      <div class="preview-boundary reveal">
+        <strong>About the web preview</strong>
+        <p>Browser workspaces are isolated and expire after 24 hours. Cloud jobs and artifacts stay with your signed-in account. Install Blacknode to work with local files, packages, devices, cameras, ROS 2, CUDA, and connected robot hardware.</p>
+      </div>
+    </section>
+
+    <section id="open-source" class="open-source section-space">
+      <div class="section-shell open-layout">
+        <div class="open-copy reveal">
+          <div class="section-label">Open source · Apache 2.0</div>
+          <h2>Your workflows.<br />Your runtime.<br /><span>Your machines.</span></h2>
+          <p>The Blacknode editor, runtime, workflow format, package system, and device deployment tools are available for local and self-hosted operation. Cloud usage funds hosted compute, security, releases, and continued open-source development.</p>
+          <div class="open-actions">
+            <a class="button button-primary" href="https://github.com/temiroff/Blacknode" target="_blank" rel="noreferrer">View Blacknode on GitHub <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="https://github.com/temiroff/Blacknode/tree/master/docs" target="_blank" rel="noreferrer">Read the documentation</a>
+          </div>
+        </div>
+        <div class="install-panel reveal reveal-delay">
+          <div class="install-tabs" role="tablist" aria-label="Installation platform">
+            <button class="install-tab active" data-platform="windows" role="tab" aria-selected="true">Windows</button>
+            <button class="install-tab" data-platform="unix" role="tab" aria-selected="false">macOS / Linux</button>
+          </div>
+          <div class="install-command">
+            <span class="command-label">QUICK START</span>
+            <code id="install-code">git clone https://github.com/temiroff/Blacknode.git<br>cd Blacknode<br>.\start.bat</code>
+            <button class="copy-button" type="button" aria-label="Copy installation command">Copy</button>
+          </div>
+          <div class="install-footer"><i></i> Python 3.11+ &nbsp;·&nbsp; Node.js 20.19+ or 22.12+</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta section-shell reveal">
+      <div>
+        <span>THE WORKSPACE IS READY</span>
+        <h2>See Blacknode in action.</h2>
+      </div>
+      <a class="button button-primary button-large" href="https://app.blacknoderobotics.com" target="_blank" rel="noreferrer">Open web preview <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer section-shell">
+    <a class="brand footer-brand" href="#top" aria-label="Blacknode home"><img class="brand-image theme-logo" src="images/logo-dark.png" alt="" /><span>BLACKNODE</span></a>
+    <p>Visual workflows for intelligent machines.</p>
+    <div class="footer-links"><a href="https://app.blacknoderobotics.com" target="_blank" rel="noreferrer">Web preview</a><a href="https://github.com/temiroff/Blacknode" target="_blank" rel="noreferrer">GitHub</a><a href="https://github.com/temiroff/Blacknode/tree/master/docs" target="_blank" rel="noreferrer">Documentation</a></div>
+    <span class="copyright">© <span id="year"></span> Blacknode Robotics</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
