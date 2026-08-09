@@ -279,7 +279,6 @@ accountForm?.addEventListener('submit', async (event) => {
 
 const newsletterForm = document.querySelector('#newsletter-form');
 const newsletterEmail = document.querySelector('#newsletter-email');
-const newsletterConsent = document.querySelector('#newsletter-consent');
 const newsletterCompany = document.querySelector('#newsletter-company');
 const newsletterStatus = document.querySelector('#newsletter-status');
 
@@ -306,7 +305,7 @@ newsletterForm?.addEventListener('submit', async (event) => {
       method: 'POST',
       body: JSON.stringify({
         email: newsletterEmail.value.trim(),
-        consent: newsletterConsent.checked,
+        consent: true,
         source: 'website',
       }),
     });
