@@ -119,6 +119,29 @@
     <section class="hero section-shell">
       <div class="hero-copy reveal">
         <div class="brand-wordmark hero-wordmark" aria-label="Blacknode Robotics"><span class="brand-name">BLACKNODE</span><span class="brand-tagline" aria-hidden="true"><i></i><span>ROBOTICS</span><i></i></span></div>
+        <section class="newsletter newsletter-hero" aria-labelledby="newsletter-title">
+          <div class="newsletter-copy">
+            <span>BLACKNODE UPDATES</span>
+            <h2 id="newsletter-title">Follow what we’re building.</h2>
+            <p>Product, robotics, Cloud, and release updates.</p>
+          </div>
+          <form class="newsletter-form" id="newsletter-form">
+            <label for="newsletter-email">Email address</label>
+            <div class="newsletter-row">
+              <input id="newsletter-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required />
+              <button class="button button-primary" type="submit">Subscribe</button>
+            </div>
+            <div class="newsletter-trap" aria-hidden="true">
+              <label for="newsletter-company">Company</label>
+              <input id="newsletter-company" name="company" type="text" autocomplete="off" tabindex="-1" />
+            </div>
+            <label class="newsletter-consent">
+              <input id="newsletter-consent" type="checkbox" required />
+              <span>Send me Blacknode updates. I can unsubscribe at any time.</span>
+            </label>
+            <p class="newsletter-status" id="newsletter-status" role="status" aria-live="polite" hidden></p>
+          </form>
+        </section>
         <div class="eyebrow"><span class="status-dot"></span> Hosted editor preview is live</div>
         <h1>Build. Simulate.<br /><span>Train. Deploy.</span></h1>
         <p class="hero-lead">Create typed visual workflows, test robots in simulation, train models and policies, then deploy to real hardware or Blacknode Cloud.</p>
@@ -280,30 +303,6 @@
           <div class="install-footer"><i></i> Python 3.11+ &nbsp;·&nbsp; Node.js 20.19+ or 22.12+</div>
         </div>
       </div>
-    </section>
-
-    <section class="newsletter section-shell reveal" aria-labelledby="newsletter-title">
-      <div class="newsletter-copy">
-        <span>BLACKNODE UPDATES</span>
-        <h2 id="newsletter-title">Follow what we’re building.</h2>
-        <p>Occasional product, robotics, Cloud, and release updates from Blacknode Robotics.</p>
-      </div>
-      <form class="newsletter-form" id="newsletter-form">
-        <label for="newsletter-email">Email address</label>
-        <div class="newsletter-row">
-          <input id="newsletter-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required />
-          <button class="button button-primary" type="submit">Subscribe</button>
-        </div>
-        <div class="newsletter-trap" aria-hidden="true">
-          <label for="newsletter-company">Company</label>
-          <input id="newsletter-company" name="company" type="text" autocomplete="off" tabindex="-1" />
-        </div>
-        <label class="newsletter-consent">
-          <input id="newsletter-consent" type="checkbox" required />
-          <span>Send me Blacknode product, release, and Cloud updates. I can unsubscribe at any time.</span>
-        </label>
-        <p class="newsletter-status" id="newsletter-status" role="status" aria-live="polite" hidden></p>
-      </form>
     </section>
 
     <section class="final-cta section-shell reveal">
