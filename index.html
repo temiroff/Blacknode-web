@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Blacknode is a visual workspace for building, simulating, deploying, and operating intelligent robot workflows." />
+  <meta name="description" content="Build, simulate, train, and deploy robot workflows, manage fleets, and deliver software updates over the air with Blacknode." />
   <meta name="theme-color" content="#111416" />
-  <meta property="og:title" content="Blacknode Robotics — Build intelligent machines visually" />
-  <meta property="og:description" content="Connect hardware, perception, motion, AI, data, training, and simulation in one typed visual workspace." />
+  <meta property="og:title" content="Blacknode Robotics — Build. Simulate. Train. Deploy." />
+  <meta property="og:description" content="Create robot workflows, train policies, deploy to hardware or Cloud, and manage fleet software from one visual workspace." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="images/blacknode-newton-workspace.png" />
-  <title>Blacknode Robotics — Build intelligent machines visually</title>
-  <link id="brand-favicon" rel="icon" href="images/logo-dark.png" type="image/png" />
+  <title>Blacknode Robotics — Build. Simulate. Train. Deploy.</title>
+  <link id="brand-favicon" rel="icon" href="images/blacknode-logo-dark.png" type="image/png" />
   <link rel="stylesheet" href="styles.css" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-64K7DVX4N4"></script>
   <script>
@@ -28,13 +28,13 @@
     })();
   </script>
 </head>
-<body>
+<body data-cloud-editor-origin="https://app.blacknoderobotics.com">
   <div class="grid-backdrop" aria-hidden="true"></div>
 
   <header class="site-header">
     <a class="brand" href="#top" aria-label="Blacknode Robotics home">
-      <img class="brand-image theme-logo" src="images/logo-dark.png" alt="" />
-      <span>BLACKNODE</span>
+      <span class="brand-mark" aria-hidden="true"><img class="brand-mark-image brand-mark-image-dark" src="images/blacknode-logo-dark.png" alt="" /><img class="brand-mark-image brand-mark-image-light" src="images/blacknode-logo-light.png" alt="" /></span>
+      <span class="brand-wordmark"><span class="brand-name">BLACKNODE</span><span class="brand-tagline" aria-hidden="true"><i></i><span>ROBOTICS</span><i></i></span></span>
     </a>
 
     <nav class="desktop-nav" aria-label="Primary navigation">
@@ -50,16 +50,79 @@
         <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"></path></svg>
       </button>
       <a class="header-link" href="https://github.com/temiroff/Blacknode" target="_blank" rel="noreferrer">GitHub</a>
-      <a class="button button-primary button-small" href="https://app.blacknoderobotics.com" target="_blank" rel="noreferrer">Open app <span aria-hidden="true">↗</span></a>
+      <div class="account-control">
+        <button class="button button-small login-button" type="button" data-account-open aria-haspopup="menu" aria-expanded="false">
+          <span class="account-trigger-anonymous">Log in</span>
+          <span class="account-trigger-profile" hidden>
+            <span class="header-account-avatar" id="header-account-avatar" aria-hidden="true">B</span>
+            <span class="header-account-copy"><strong id="header-account-name"></strong><small id="header-account-credits"></small></span>
+            <span class="account-trigger-chevron" aria-hidden="true">⌄</span>
+          </span>
+        </button>
+        <div class="account-menu" id="account-menu" role="menu" hidden>
+          <div class="account-menu-identity">
+            <span class="account-menu-avatar" id="menu-account-avatar" aria-hidden="true">B</span>
+            <div><strong id="menu-account-name"></strong><small id="menu-account-email"></small></div>
+          </div>
+          <div class="account-menu-balance"><span>Available compute</span><strong><b id="menu-account-credits">0</b> GPU-s</strong></div>
+          <div class="account-menu-links">
+            <button type="button" role="menuitem" data-account-overview><span>Account overview</span><small>Credits and verification</small></button>
+            <a href="account.html" role="menuitem"><span>Account settings</span><small>Profile and billing</small></a>
+            <a href="https://app.blacknoderobotics.com" target="_blank" rel="noreferrer" role="menuitem"><span>Open Editor</span><small>Build and run workflows</small></a>
+          </div>
+          <div class="account-menu-error" id="account-menu-error" role="alert" hidden></div>
+          <button class="account-menu-logout" type="button" role="menuitem" data-account-menu-logout>Log out</button>
+        </div>
+      </div>
+      <a class="button button-primary button-small app-button" href="https://app.blacknoderobotics.com" target="_blank" rel="noreferrer"><span class="app-button-label">Open app</span><span class="app-button-arrow" aria-hidden="true">↗</span></a>
     </div>
   </header>
+
+  <dialog class="account-dialog" id="account-dialog" aria-labelledby="account-dialog-title">
+    <section class="account-panel">
+      <header class="account-panel-header">
+        <div class="account-panel-brand">
+          <span class="brand-mark" aria-hidden="true"><img class="brand-mark-image brand-mark-image-dark" src="images/blacknode-logo-dark.png" alt="" /><img class="brand-mark-image brand-mark-image-light" src="images/blacknode-logo-light.png" alt="" /></span>
+          <div><span>BLACKNODE CLOUD</span><strong id="account-dialog-title">Your account</strong></div>
+        </div>
+        <button class="account-close" type="button" aria-label="Close account dialog">×</button>
+      </header>
+
+      <div class="account-loading" id="account-loading" role="status">Connecting to Blacknode Cloud…</div>
+      <div class="account-error" id="account-error" role="alert" hidden></div>
+
+      <div class="account-auth" id="account-auth" hidden>
+        <div class="account-tabs" role="tablist" aria-label="Blacknode account">
+          <button class="active" type="button" role="tab" aria-selected="true" data-auth-mode="login">Log in</button>
+          <button type="button" role="tab" aria-selected="false" data-auth-mode="register">Sign up</button>
+        </div>
+        <form id="account-form">
+          <label class="register-field" hidden><span>Display name</span><input id="account-display-name" type="text" autocomplete="name" maxlength="100" /></label>
+          <label><span>Email</span><input id="account-email" type="email" autocomplete="email" maxlength="254" required /></label>
+          <label><span>Password</span><input id="account-password" type="password" autocomplete="current-password" required /></label>
+          <label class="register-field" hidden><span>Confirm password</span><input id="account-confirm-password" type="password" autocomplete="new-password" /></label>
+          <button class="button button-primary account-submit" type="submit">Log in</button>
+        </form>
+        <p>Your Cloud session is protected by the hosted Editor. Passwords and account tokens are never stored by this website.</p>
+      </div>
+
+      <div class="account-summary" id="account-summary" hidden>
+        <div class="account-identity"><span id="account-avatar" aria-hidden="true">B</span><div><strong id="account-name"></strong><small id="account-email-label"></small></div></div>
+        <div class="account-credit"><span>Available compute</span><strong><b id="account-credits">0</b> GPU-s</strong></div>
+        <div class="account-verification" id="account-verification"></div>
+        <div class="account-actions"><a class="button button-primary" href="https://app.blacknoderobotics.com">Open Blacknode</a><button class="button button-secondary" id="account-logout" type="button">Log out</button></div>
+      </div>
+    </section>
+  </dialog>
 
   <main id="top">
     <section class="hero section-shell">
       <div class="hero-copy reveal">
+        <div class="brand-wordmark hero-wordmark" aria-label="Blacknode Robotics"><span class="brand-name">BLACKNODE</span><span class="brand-tagline" aria-hidden="true"><i></i><span>ROBOTICS</span><i></i></span></div>
         <div class="eyebrow"><span class="status-dot"></span> Hosted editor preview is live</div>
-        <h1>Build intelligent machines <span>visually.</span></h1>
-        <p class="hero-lead">Blacknode brings hardware, perception, motion, AI, data, training, and simulation into one typed visual workspace—ready to inspect, run, replay, and deploy.</p>
+        <h1>Build. Simulate.<br /><span>Train. Deploy.</span></h1>
+        <p class="hero-lead">Create typed visual workflows, test robots in simulation, train models and policies, then deploy to real hardware or Blacknode Cloud.</p>
+        <p class="hero-fleet-note"><span>FLEET READY</span> Manage robot fleets and deliver software updates over the air from the same workspace.</p>
         <div class="hero-actions">
           <a class="button button-primary button-large" href="https://app.blacknoderobotics.com" target="_blank" rel="noreferrer">Try Blacknode in your browser <span aria-hidden="true">↗</span></a>
           <a class="button button-secondary button-large" href="https://github.com/temiroff/Blacknode" target="_blank" rel="noreferrer">Explore the source</a>
@@ -219,6 +282,30 @@
       </div>
     </section>
 
+    <section class="newsletter section-shell reveal" aria-labelledby="newsletter-title">
+      <div class="newsletter-copy">
+        <span>BLACKNODE UPDATES</span>
+        <h2 id="newsletter-title">Follow what we’re building.</h2>
+        <p>Occasional product, robotics, Cloud, and release updates from Blacknode Robotics.</p>
+      </div>
+      <form class="newsletter-form" id="newsletter-form">
+        <label for="newsletter-email">Email address</label>
+        <div class="newsletter-row">
+          <input id="newsletter-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required />
+          <button class="button button-primary" type="submit">Subscribe</button>
+        </div>
+        <div class="newsletter-trap" aria-hidden="true">
+          <label for="newsletter-company">Company</label>
+          <input id="newsletter-company" name="company" type="text" autocomplete="off" tabindex="-1" />
+        </div>
+        <label class="newsletter-consent">
+          <input id="newsletter-consent" type="checkbox" required />
+          <span>Send me Blacknode product, release, and Cloud updates. I can unsubscribe at any time.</span>
+        </label>
+        <p class="newsletter-status" id="newsletter-status" role="status" aria-live="polite" hidden></p>
+      </form>
+    </section>
+
     <section class="final-cta section-shell reveal">
       <div>
         <span>THE WORKSPACE IS READY</span>
@@ -229,7 +316,7 @@
   </main>
 
   <footer class="site-footer section-shell">
-    <a class="brand footer-brand" href="#top" aria-label="Blacknode home"><img class="brand-image theme-logo" src="images/logo-dark.png" alt="" /><span>BLACKNODE</span></a>
+    <a class="brand footer-brand" href="#top" aria-label="Blacknode Robotics home"><span class="brand-mark" aria-hidden="true"><img class="brand-mark-image brand-mark-image-dark" src="images/blacknode-logo-dark.png" alt="" /><img class="brand-mark-image brand-mark-image-light" src="images/blacknode-logo-light.png" alt="" /></span><span class="brand-wordmark"><span class="brand-name">BLACKNODE</span><span class="brand-tagline" aria-hidden="true"><i></i><span>ROBOTICS</span><i></i></span></span></a>
     <p>Visual workflows for intelligent machines.</p>
     <div class="footer-links"><a href="https://app.blacknoderobotics.com" target="_blank" rel="noreferrer">Web preview</a><a href="https://github.com/temiroff/Blacknode" target="_blank" rel="noreferrer">GitHub</a><a href="https://github.com/temiroff/Blacknode/tree/master/docs" target="_blank" rel="noreferrer">Documentation</a></div>
     <span class="copyright">© <span id="year"></span> Blacknode Robotics</span>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Manage your Blacknode Cloud profile, compute credits, and account settings." />
+  <meta name="theme-color" content="#111416" />
+  <title>Account settings — Blacknode Robotics</title>
+  <link id="brand-favicon" rel="icon" href="images/blacknode-logo-dark.png" type="image/png" />
+  <link rel="stylesheet" href="styles.css" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-64K7DVX4N4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-64K7DVX4N4');
+  </script>
+  <script>
+    (() => {
+      const saved = localStorage.getItem('blacknode-web-theme');
+      const preferred = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = saved || preferred;
+    })();
+  </script>
+</head>
+<body class="account-settings-page" data-cloud-editor-origin="https://app.blacknoderobotics.com">
+  <div class="grid-backdrop" aria-hidden="true"></div>
+
+  <header class="site-header account-settings-header">
+    <a class="brand" href="index.html" aria-label="Blacknode Robotics home">
+      <span class="brand-mark" aria-hidden="true"><img class="brand-mark-image brand-mark-image-dark" src="images/blacknode-logo-dark.png" alt="" /><img class="brand-mark-image brand-mark-image-light" src="images/blacknode-logo-light.png" alt="" /></span>
+      <span class="brand-wordmark"><span class="brand-name">BLACKNODE</span><span class="brand-tagline" aria-hidden="true"><i></i><span>ROBOTICS</span><i></i></span></span>
+    </a>
+    <div class="header-actions">
+      <a class="header-link" href="index.html">Website</a>
+      <a class="button button-primary button-small app-button" href="https://app.blacknoderobotics.com" target="_blank" rel="noreferrer">Open Editor <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main class="account-settings-main">
+    <header class="account-settings-intro">
+      <a href="index.html"><span aria-hidden="true">←</span> Back to Blacknode Robotics</a>
+      <h1>Account settings</h1>
+      <p>Manage the identity shown across Blacknode Cloud and review your compute access.</p>
+    </header>
+
+    <div class="settings-loading" id="settings-loading" role="status">Loading your Blacknode account…</div>
+
+    <section class="settings-guest" id="settings-guest" hidden>
+      <div>
+        <h2>Sign in to manage your account</h2>
+        <p>Your settings use the same secure session as the hosted Blacknode Editor.</p>
+        <a class="button button-primary" href="index.html?account=login">Go to login</a>
+      </div>
+    </section>
+
+    <div class="account-settings-grid" id="settings-content" hidden>
+      <section class="settings-card settings-profile-card">
+        <header class="settings-card-header">
+          <div><span class="settings-card-kicker">Profile</span><h2>Your identity</h2><p>Used in Blacknode Cloud account surfaces.</p></div>
+        </header>
+        <div class="settings-profile-identity">
+          <span class="settings-avatar" id="settings-avatar" aria-hidden="true">B</span>
+          <div><strong id="settings-profile-name"></strong><small id="settings-profile-email"></small></div>
+        </div>
+        <form class="settings-form" id="settings-profile-form">
+          <label><span>Display name</span><input id="settings-display-name" name="display_name" type="text" maxlength="100" autocomplete="name" required /></label>
+          <label><span>Email address</span><input id="settings-email" type="email" disabled /></label>
+          <p class="settings-form-note">Your avatar uses the first letter of your display name. Custom image uploads will be added with profile storage.</p>
+          <div class="settings-form-actions">
+            <button class="button button-primary" id="settings-save" type="submit">Save changes</button>
+            <span class="settings-save-status" id="settings-save-status" role="status"></span>
+          </div>
+        </form>
+      </section>
+
+      <section class="settings-card">
+        <header class="settings-card-header"><div><span class="settings-card-kicker">Cloud compute</span><h2>Credits</h2></div></header>
+        <div class="settings-credit-value"><span id="settings-credits">0</span> <small>GPU-s</small></div>
+        <p class="settings-card-copy">Available compute for Blacknode Cloud workflow runs.</p>
+        <span class="settings-state" id="settings-verification"></span>
+      </section>
+
+      <section class="settings-card">
+        <header class="settings-card-header"><div><span class="settings-card-kicker">Billing</span><h2>Payment methods</h2><p>Credit purchasing and invoices.</p></div><span class="settings-planned">PLANNED</span></header>
+        <p class="settings-card-copy">Payment methods will appear here when Blacknode Cloud credit purchasing launches.</p>
+        <div class="settings-billing-row"><div><strong>No payment method required</strong><small>Current access uses signup or administrator-granted credits.</small></div><span>Not available yet</span></div>
+      </section>
+
+      <section class="settings-card">
+        <header class="settings-card-header"><div><span class="settings-card-kicker">Security</span><h2>Session</h2><p>Your bearer token remains in the hosted Editor server.</p></div></header>
+        <p class="settings-card-copy">Logging out ends the shared website and hosted Editor account session.</p>
+        <div class="settings-security-actions"><button class="button button-secondary settings-logout" id="settings-logout" type="button">Log out</button></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="account.js"></script>
+</body>
+</html>

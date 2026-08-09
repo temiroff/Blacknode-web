@@ -6,10 +6,16 @@ const output = resolve(root, "dist/server");
 const sources = [
   ["/", "index.html"],
   ["/index.html", "index.html"],
+  ["/account", "account.html"],
+  ["/account/", "account.html"],
+  ["/account.html", "account.html"],
   ["/styles.css", "styles.css"],
   ["/script.js", "script.js"],
+  ["/account.js", "account.js"],
   ["/images/logo-dark.png", "images/logo-dark.png"],
   ["/images/logo-light.png", "images/logo-light.png"],
+  ["/images/blacknode-logo-dark.png", "images/blacknode-logo-dark.png"],
+  ["/images/blacknode-logo-light.png", "images/blacknode-logo-light.png"],
   ["/images/blacknode-newton-workspace.png", "images/blacknode-newton-workspace.png"],
 ];
 
